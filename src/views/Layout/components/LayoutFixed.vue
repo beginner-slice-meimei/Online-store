@@ -1,6 +1,27 @@
 <!-- 吸顶导航 -->
- <script setup>
+<script setup>
+// import {getCategoryAPI} from '@/apis/Layout.js'
+// import { onMounted } from 'vue'
+// import {ref} from 'vue'
 import {useScroll} from '@vueuse/core'
+import {useCategoryStore} from '@/stores/category'
+
+// // 定义一个列表，存放分类数据
+// const categoryList = ref([])
+
+// // 封装一个异步函数，用于获取分类数据
+// const getCategory = async() =>{
+//   const res = await getCategoryAPI()
+//   categoryList.value = res.data.result
+// }
+
+// //组件挂载完毕后调用函数
+// onMounted(()=>{
+//   getCategory()
+// })
+
+const categoryStore = useCategoryStore()
+
 const {y} = useScroll(window)
 </script>
 
@@ -10,35 +31,8 @@ const {y} = useScroll(window)
       <RouterLink class="logo" to="/" />
       <!-- 导航区域 -->
       <ul class="app-header-nav ">
-        <li class="home">
-          <RouterLink to="/">首页</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/">居家</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/">美食</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/">服饰</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/">母婴</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/">个护</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/">严选</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/">数码</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/">运动</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/">杂项</RouterLink>
+        <li class="home" v-for="item in categoryStore.categoryList" :key="item.id">
+          <RouterLink to="/">{{item.name}}</RouterLink>
         </li>
       </ul>
 

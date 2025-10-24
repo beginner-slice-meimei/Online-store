@@ -7,7 +7,7 @@
       </h1>
       <ul class="app-header-nav">
         <!-- v-for遍历渲染数据 -->
-        <li class="home" v-for="item in categoryList" :key="item.id">
+        <li class="home" v-for="item in categoryStore.categoryList" :key="item.id">
           <RouterLink to="/">{{item.name}}</RouterLink>
         </li>
         
@@ -21,23 +21,26 @@
 </template>
 
 <script setup>
-import {getCategoryAPI} from '@/apis/Layout.js'
-import { onMounted } from 'vue'
-import {ref} from 'vue'
+import { useCategoryStore } from '@/stores/category';
+// import {getCategoryAPI} from '@/apis/Layout.js'
+// import { onMounted } from 'vue'
+// import {ref} from 'vue'
 
-// 定义一个列表，存放分类数据
-const categoryList = ref([])
+// // 定义一个列表，存放分类数据
+// const categoryList = ref([])
 
-// 封装一个异步函数，用于获取分类数据
-const getCategory = async() =>{
-  const res = await getCategoryAPI()
-  categoryList.value = res.data.result
-}
+// // 封装一个异步函数，用于获取分类数据
+// const getCategory = async() =>{
+//   const res = await getCategoryAPI()
+//   categoryList.value = res.data.result
+// }
 
-//组件挂载完毕后调用函数
-onMounted(()=>{
-  getCategory()
-})
+// //组件挂载完毕后调用函数
+// onMounted(()=>{
+//   getCategory()
+// })
+
+const categoryStore = useCategoryStore()
 </script>
 
 <style scoped lang="scss">
