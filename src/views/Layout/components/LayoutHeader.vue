@@ -1,7 +1,7 @@
 <template>
   <header class="app-header">
     <div class="container">
-      <h1 clss="logo">
+      <h1 class="logo">
         <!-- RouterLink：路由链接 下面指向首页 -->
         <RouterLink to="/">小兔鲜</RouterLink>
       </h1>
