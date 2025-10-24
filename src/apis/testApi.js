@@ -1,4 +1,4 @@
-import httpInstance from '@/utils/app'
+import httpInstance from '@/utils/http'
 
 export function getCategory() {
   return httpInstance({

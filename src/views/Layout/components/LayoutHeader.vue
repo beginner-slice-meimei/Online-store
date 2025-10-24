@@ -6,12 +6,11 @@
         <RouterLink to="/">小兔鲜</RouterLink>
       </h1>
       <ul class="app-header-nav">
-        <li class="home">
-          <RouterLink to="/">首页</RouterLink>
+        <!-- v-for遍历渲染数据 -->
+        <li class="home" v-for="item in categoryList" :key="item.id">
+          <RouterLink to="/">{{item.name}}</RouterLink>
         </li>
-        <li><RouterLink to="/">居家</RouterLink></li>
-        <li><RouterLink to="/">美食</RouterLink></li>
-        <li><RouterLink to="/">服饰</RouterLink></li>
+        
       </ul>
       <div class="search">
         <i class="iconfont icon-search"></i>
@@ -22,7 +21,23 @@
 </template>
 
 <script setup>
+import {getCategoryAPI} from '@/apis/Layout.js'
+import { onMounted } from 'vue'
+import {ref} from 'vue'
 
+// 定义一个列表，存放分类数据
+const categoryList = ref([])
+
+// 封装一个异步函数，用于获取分类数据
+const getCategory = async() =>{
+  const res = await getCategoryAPI()
+  categoryList.value = res.data.result
+}
+
+//组件挂载完毕后调用函数
+onMounted(()=>{
+  getCategory()
+})
 </script>
 
 <style scoped lang="scss">
@@ -64,7 +79,7 @@
           display: inline-block;
 
           // 当鼠标悬停时以及当菜单项处于激活状态时，都会显示相同的样式
-          &hover{
+          &:hover{
             color: $xtxColor;
             border-bottom: 1px solid $xtxColor;
           }
