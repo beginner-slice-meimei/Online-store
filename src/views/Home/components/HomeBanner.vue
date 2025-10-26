@@ -35,7 +35,7 @@ onMounted(() =>{
   left: 0;
   z-index: 98;
 
-  img{
+  img{ 
     width: 100%;
     height: 500px;
   }
