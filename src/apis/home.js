@@ -11,6 +11,13 @@ export function getBannerAPI() {
 //获取新鲜好物接口函数
 export function findNewAPI() {
   return httpInstance({
-    url: 'home/new'
+    url: '/home/new'
+  })
+}
+
+//获取人气推荐接口函数
+export function getHotAPI() {
+  return httpInstance({
+    url: '/home/hot'
   })
 }
