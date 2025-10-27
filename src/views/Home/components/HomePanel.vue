@@ -2,10 +2,12 @@
  <script setup>
  const props = defineProps({
   title:{
-    type :String
+    type :String,
+    default:''
   },
   subtitle:{
-    type:String
+    type:String,
+    default:''
   }
  })
 </script>
@@ -19,7 +21,7 @@
        </h3>
       </div>
     <!-- 主体内容区域 (复杂模板，抽象成插槽传入)-->
-     <slot></slot>
+     <slot name="main"></slot>
     </div>
   </div>
  </template>
