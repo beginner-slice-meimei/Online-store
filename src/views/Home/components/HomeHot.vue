@@ -24,7 +24,7 @@ onMounted(()=>{
       <ul class="goods-list">
       <li v-for="item in gethotList" :key="item.id">
         <RouterLink to="/">
-          <img :src="item.picture" alt="">
+          <img v-img-lazy = "item.picture"  alt="">
           <p class="title">{{item.title }}</p>
           <p class="alt">{{ item.alt }}</p>
         </RouterLink>
@@ -78,7 +78,7 @@ onMounted(()=>{
 
       .alt{
         padding-top: 12px;
-        font-size: 22px;
+        font-size: px;
         color: $priceColor;
         text-align: center;
         overflow: hidden;
