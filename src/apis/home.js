@@ -21,3 +21,10 @@ export function getHotAPI() {
     url: '/home/hot'
   })
 }
+
+// 获取产品接口函数
+export function getGoodsAPI() {
+  return httpInstance({
+    url: '/home/goods'
+  })
+}
