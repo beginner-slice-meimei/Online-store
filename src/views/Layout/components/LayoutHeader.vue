@@ -8,7 +8,7 @@
       <ul class="app-header-nav">
         <!-- v-for遍历渲染数据 -->
         <li class="home" v-for="item in categoryStore.categoryList" :key="item.id">
-          <RouterLink to="/">{{item.name}}</RouterLink>
+          <RouterLink :to="`/category/${item.id}`">{{item.name}}</RouterLink>
         </li>
         
       </ul>
