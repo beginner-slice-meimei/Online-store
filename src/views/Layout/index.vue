@@ -3,6 +3,7 @@
    <LayoutFixed />
    <LayoutNav />
    <LayoutHeader />
+   <!-- 解决路由缓存问题 方法一：让组件实例不复用，强制销毁重建 key ="$route.fullPath" -->
    <router-view />
    <LayoutFooter />
 

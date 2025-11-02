@@ -3,7 +3,7 @@ import { getCategoryAPI } from '@/apis/category';
 import { onMounted,ref} from 'vue';
 import { getBannerAPI } from '@/apis/home';
 import GoodsItem from '../Home/components/GoodsItem.vue';
-
+import { onBeforeRouteUpdate } from 'vue-router';
 //获取参数的方法
 import { useRoute } from 'vue-router';
 
@@ -14,14 +14,21 @@ import { useRoute } from 'vue-router';
   const route = useRoute()
 
   //定义参数接收分类接口返回的数据
-  const getcategory = async ()=>{
-   const res = await getCategoryAPI(route.params.id)
+  const getcategory = async (id = route.params.id)=>{
+   const res = await getCategoryAPI(id)
    console.log(res);
    getcategoryData.value = res.data.result
   }
 
   onMounted(()=>{
     getcategory()
+  })
+
+  //解决路由缓存问题，方法二：监听路由变化，变化后执行数据更新
+  onBeforeRouteUpdate((to)=>{
+    console.log(to);
+    getcategory(to.params.id)
+    
   })
 
   // 获取轮播图数据
