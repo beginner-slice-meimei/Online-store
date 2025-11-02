@@ -1,13 +1,19 @@
 <script setup>
 import { getCategoryAPI } from '@/apis/category';
 import { onMounted,ref} from 'vue';
-import { getBannerAPI } from '@/apis/home';
+// import { getBannerAPI } from '@/apis/home';
 import GoodsItem from '../Home/components/GoodsItem.vue';
 import { onBeforeRouteUpdate } from 'vue-router';
+
+import { useBanner } from './composables/useBanner';
+// import { useCategory } from './composables/useCategory';
+
+// const {getcategoryData} = useCategory()
+
 //获取参数的方法
 import { useRoute } from 'vue-router';
 
-  //定义响应式列表，存放分类接口请求返回的数据
+  // 定义响应式列表，存放分类接口请求返回的数据
   const getcategoryData = ref({})
 
   //得到route实例对象
@@ -32,16 +38,19 @@ import { useRoute } from 'vue-router';
   })
 
   // 获取轮播图数据
-  const getBannerList = ref([])
-  const getbanner = async()=>{
-   const res = await getBannerAPI({
-    distributionSite: '2'
-   })
-   getBannerList.value = res.data.result
-  }
-  onMounted(()=>{
-    getbanner ()
-  })
+  const {getBannerList} = useBanner()
+
+
+  // const getBannerList = ref([])
+  // const getbanner = async()=>{
+  //  const res = await getBannerAPI({
+  //   distributionSite: '2'
+  //  })
+  //  getBannerList.value = res.data.result
+  // }
+  // onMounted(()=>{
+  //   getbanner ()
+  // })
 </script>
 
 <template>
