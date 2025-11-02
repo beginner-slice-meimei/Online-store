@@ -1,4 +1,4 @@
-<script setup>
+<!-- <script setup>
 import { getBannerAPI } from '@/apis/home';
 import { onMounted, ref } from 'vue';
 // 定义响应式数据存放数据
@@ -41,4 +41,4 @@ onMounted(() =>{
   }
 }
 
-</style>
+</style> -->

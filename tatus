@@ -1,0 +1,17 @@
+[33m280c2ee[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m 一级分类-面包屑导航渲染
+[33m1ea6863[m 一级分类-路由配置
+[33mc105b3d[m home-product列表渲染
+[33mdf9e00b[m 图片懒加载指令优化
+[33mdf3eaeb[m home-图片懒加载的实现
+[33m894d8af[m home-人气推荐业务实现
+[33mabe083c[m home-新鲜好物业务实现
+[33m5d24c64[m home-面板组件封装
+[33m4c82ae6[m home-banner轮播图
+[33ma0b0540[m 整体结构拆分以及分类数据的渲染
+[33m3e7460e[m pini优化导航数据
+[33mf097bb1[m 吸顶导航交互实现
+[33m3fd4cff[m layout渲染一级导航页面
+[33m0d76d61[m 入字体图标
+[33m55cfafc[m Layout-态结构搭建
+[33m23d6cee[m elementPlus按需导入
+[33md6667f8[m init
