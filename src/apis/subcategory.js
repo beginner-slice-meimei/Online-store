@@ -19,10 +19,21 @@ export const getCategoryFilterAPI = (id) => {
 
 
 // 二级分类商品列表数据
-// function getSubCategory(id) {
-//   return httpInstance({
-//     url: '/category/sub',
-//     method: postMessage,
-//     data
-//   })
-// }
+
+/**
+ * @description: 获取导航数据
+ * @data { 
+     categoryId: 1005000 ,
+     page: 1,
+     pageSize: 20,
+     sortField: 'publishTime' | 'orderNum' | 'evaluateNum'
+   } 
+ * @return {*}
+ */
+export function getSubCategoryAPI(data) {
+  return httpInstance({
+    url: '/category/goods/temporary',
+    method: 'POST',
+    data
+  })
+} 
