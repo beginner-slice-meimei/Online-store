@@ -1,17 +1,37 @@
 <script setup>
+import { getDetailAPI } from '@/apis/detail';
+import { onMounted,ref } from 'vue';
+import { useRoute } from 'vue-router';
 
+const route = useRoute()
+
+const getDetailData = ref({})
+const getdetail = async ()=>{
+  const res = await getDetailAPI(route.params.id)
+  console.log(res);
+  getDetailData.value = res.data.result
+}
+
+onMounted(()=>{
+  getdetail()
+})
 
 </script>
 
 <template>
   <div class="xtx-goods-page">
-    <div class="container">
+    <div class="container" v-if="getDetailData.categories">
       <div class="boread-container">
         <!-- 详情页面包屑导航 -->
+         <!-- 按照原来的方法直接渲染数据会报错，报错原因： -->
+          <!-- getdetailData开始的值为空{} {}.categories ->undefind ->undefind[1] -->
+           <!-- 1.可选链方法（等前面的数据不为空时再渲染）：?. -->
+            <!-- 2.v-if手动控制渲染机制，保证有数据才会渲染 -->
         <el-breadcrumb separator = ">">
           <el-breadcrumb-item :to="{path:'/'}">首页</el-breadcrumb-item>
-          <el-breadcrumb-item :to="{path:'/'}">居家</el-breadcrumb-item>
-          <el-breadcrumb-item>居家好物</el-breadcrumb-item>
+          <el-breadcrumb-item :to="{path:`/category/${getDetailData.categories[1].id}`}">{{getDetailData.categories[1].name}}</el-breadcrumb-item>
+          <el-breadcrumb-item :to="{path:`/category/sub/${getDetailData.categories[0].id}`}">{{getDetailData.categories[0].name}}</el-breadcrumb-item>
+          
           <el-breadcrumb-item>居家好物</el-breadcrumb-item>
         </el-breadcrumb>
       </div>
