@@ -2,7 +2,7 @@
 // 以24小时热榜为例获取数据渲染模板
 // 1.封装接口
 // 2.调用接口渲染模板
-import { ref,onMounted } from 'vue'
+import { ref,onMounted,computed } from 'vue'
 import { getDetailHotAPI } from '@/apis/detail'
 import { useRoute } from 'vue-router'
 
@@ -11,7 +11,7 @@ const route = useRoute()
 const getHotList = async () => {
   const res = await getDetailHotAPI({
     id: route.params.id,
-    type: 1
+    type:  props.type
   })
   console.log(res);
   
@@ -21,12 +21,24 @@ onMounted(()=>{
   getHotList()
 })
 
+// 定义props参数
+const props = defineProps({
+  type:Number,//// 1代表24小时热销榜 2代表周热销榜 3代表总热销榜 可以使用type去适配title和数据列表
+  default:1
+})
+
+//适配不同的title
+const TITLEMAP = {
+  1: '24小时热榜',
+  2: '周热榜', 
+}
+const title = computed(() => TITLEMAP[props.type])
 
 </script>
 
 <template>
 <div class="goods-hot">
-  <h3>周日榜单</h3>
+  <h3>{{title}}</h3>
   <!-- 商品区块 -->
    <RouterLink :to="`/detail/${item.id}`" class="goods-items" v-for="item in goodList" :key="item.id">
     <img :src="item.picture" alt="">
