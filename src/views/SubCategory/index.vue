@@ -65,7 +65,7 @@ onMounted(()=>{load()})
       <el-breadcrumb separator=">">
         <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
         <el-breadcrumb-item :to="{ path: `/category/${categoryfilterData.parentId}`}">{{categoryfilterData.parentName}}</el-breadcrumb-item>
-        <el-breadcrumb-item>{{categoryfilterData.name}}</el-breadcrumb-item>
+        <el-breadcrumb-item >{{categoryfilterData.name}}</el-breadcrumb-item>
       </el-breadcrumb>
     </div>
     <div class="sub-container">
