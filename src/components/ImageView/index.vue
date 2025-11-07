@@ -1,5 +1,6 @@
 <script setup>
-import { ref } from 'vue';
+import { ref ,watch} from 'vue';
+import {useMouseInElement} from '@vueuse/core'
 
 // 图片列表
 const imageList = [
@@ -10,22 +11,75 @@ const imageList = [
   "https://yanxuan-item.nosdn.127.net/f881cfe7de9a576aaeea6ee0d1d24823.jpg"
 ]
 
-//1.实现小图切换大图
+/**一.实现小图切换大图
+ * 1.准备组件静态模板
+ * 2.为小图绑定事件，得到当前激活小图的下标值
+ * 3.通过下标值实现切换大图显示
+ * 4.通过下标值实现激活状态显示
+* */
+
 const activeIndex = ref(0)
 // 鼠标移入事件
 const enterhander = (i)=>{
   activeIndex.value = i
 }
 
+/**二、放大镜效果实现
+ * 1.获取鼠标箭头相对位置坐标
+ * 2.控制滑块随着鼠标移动
+ * 3.控制大图的显示
+ */
+
+//获取数鼠标箭头的相对位置坐标
+const target = ref(null)
+const { elementX, elementY, isOutside } = useMouseInElement(target)
+
+//控制滑块跟随鼠标移动（监听elementX/Y变化，一旦变化 重新设置left/top）
+const left = ref(0)
+const top = ref(0)
+
+const positionX = ref(0)
+const positionY = ref(0)
+
+//watch函数监听响应式数据变化
+watch([elementX,elementY,isOutside],()=>{
+  console.log('xy变化了')
+  // 如果鼠标没有移入到盒子里面 直接不执行后面的逻辑
+  if (isOutside.value) return
+  
+  // 有效范围内控制滑块距离
+  if(elementX.value > 100 && elementX.value < 300){
+    left.value = elementX.value-100
+  }
+  if (elementY.value > 100 && elementY.value < 300) {
+    top.value = elementY.value - 100
+  }
+
+  //边界处理
+  if (elementX.value > 300) { left.value = 200 }
+  if (elementX.value < 100) { left.value = 0 }
+
+  if (elementY.value > 300) { top.value = 200 }
+  if (elementY.value < 100) { top.value = 0 }
+
+  // 控制大图的显示
+  positionX.value = -left.value * 2
+  positionY.value = -top.value * 2
+
+})
+
+
 </script>
 
 <template>
+  {{ elementX}}, {{elementY}}, {{isOutside }}
   <div class="goods-img">
     <!-- 左侧大图 -->
-     <div class="moddle">
+     <!-- ref 用于直接访问这个 DOM 元素 -->
+     <div class="middle" ref="target"> 
       <img :src="imageList[activeIndex]" alt="">
       <!-- 蒙层小方块 -->
-      <div class="layer" :style="{ left: `0px`, top: `0px` }"></div>
+      <div class="layer" v-show="!isOutside" :style="{ left: `${left}px`, top: `${top}px` }"></div>
      </div>
      
      <!-- 小图列表 -->
@@ -39,10 +93,10 @@ const enterhander = (i)=>{
        <div class="large" :style="[
             {
               backgroundImage: `url(${imageList[0]})`,
-              backgroundPositionX: `0px`,
-              backgroundPositionY: `0px`,
+              backgroundPositionX: `${positionX}px`,
+              backgroundPositionY: `${positionY}px`,
             },
-          ]" v-show="false">
+          ]" v-show="!isOutside">
        </div>
   </div>
 </template>
