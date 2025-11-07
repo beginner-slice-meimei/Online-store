@@ -1,4 +1,6 @@
 <script setup>
+import { ref } from 'vue';
+
 // 图片列表
 const imageList = [
   "https://yanxuan-item.nosdn.127.net/d917c92e663c5ed0bb577c7ded73e4ec.png",
@@ -7,20 +9,29 @@ const imageList = [
   "https://yanxuan-item.nosdn.127.net/f93243224dc37674dfca5874fe089c60.jpg",
   "https://yanxuan-item.nosdn.127.net/f881cfe7de9a576aaeea6ee0d1d24823.jpg"
 ]
+
+//1.实现小图切换大图
+const activeIndex = ref(0)
+// 鼠标移入事件
+const enterhander = (i)=>{
+  activeIndex.value = i
+}
+
 </script>
 
 <template>
   <div class="goods-img">
     <!-- 左侧大图 -->
      <div class="moddle">
-      <img :src="imageList[0]" alt="">
+      <img :src="imageList[activeIndex]" alt="">
       <!-- 蒙层小方块 -->
       <div class="layer" :style="{ left: `0px`, top: `0px` }"></div>
      </div>
      
      <!-- 小图列表 -->
       <ul class="small">
-        <li v-for="(img,i) in imageList" :key="i">
+        <!-- 给小图绑定事件，事件触发后获取当前图片的下标值  active动态激活-->
+        <li v-for="(img,i) in imageList" :key="i" @mouseenter="enterhander(i)" :class=" {active: i === curIndex }">
           <img  :src="img" alt="">
         </li>
       </ul>
