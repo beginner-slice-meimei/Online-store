@@ -3,6 +3,7 @@ import { getDetailAPI } from '@/apis/detail';
 import { onMounted,ref } from 'vue';
 import { useRoute } from 'vue-router';
 import DetailHot from './compotents/DetailHot.vue';
+import ImageView from '@/components/ImageView/index.vue'
 
 const route = useRoute()
 
@@ -33,7 +34,7 @@ onMounted(()=>{
           <el-breadcrumb-item :to="{path:`/category/${getDetailData.categories[1].id}`}">{{getDetailData.categories[1].name}}</el-breadcrumb-item>
           <el-breadcrumb-item :to="{path:`/category/sub/${getDetailData.categories[0].id}`}">{{getDetailData.categories[0].name}}</el-breadcrumb-item>
           
-          <el-breadcrumb-item>居家好物</el-breadcrumb-item>
+          <el-breadcrumb-item>{{getDetailData.name}}</el-breadcrumb-item>
         </el-breadcrumb>
       </div>
       <!-- 商品信息 -->
@@ -42,38 +43,38 @@ onMounted(()=>{
           <div class="goods-info">
             <div class="media">
               <!-- 图片预览区 -->
-
+              <image-view></image-view>
               <!-- 统计数量 -->
               <ul class="goods-sales">
                 <li>
                   <p>销量人气</p>
-                  <p> 100+ </p>
+                  <p> {{getDetailData.salesCount}}+ </p>
                   <p><i class="iconfont icon-task-filling"></i>销量人气</p>
                 </li>
                 <li>
                   <p>商品评价</p>
-                  <p>200+</p>
+                  <p>{{getDetailData.commentCount}}+</p>
                   <p><i class="iconfont icon-comment-filling"></i>查看评价</p>
                 </li>
                 <li>
                   <p>收藏人气</p>
-                  <p>300+</p>
+                  <p>{{getDetailData.collectCount}}+</p>
                   <p><i class="iconfont icon-favorite-filling"></i>收藏商品</p>
                 </li>
                 <li>
                   <p>品牌信息</p>
-                  <p>400+</p>
+                  <p>{{getDetailData.brand.name}}</p>
                   <p><i class="iconfont icon-dynamic-filling"></i>品牌主页</p>
                 </li>
               </ul>
             </div>
             <div class="spec">
               <!-- 商品信息区 -->
-              <p class="g-name"> 抓绒保暖，毛毛虫儿童鞋 </p>
-              <p class="g-desc">好穿 </p>
+              <p class="g-name"> {{getDetailData.name}} </p>
+              <p class="g-desc">{{getDetailData.desc}}</p>
               <p class="g-price">
-                <span>200</span>
-                <span> 100</span>
+                <span>{{getDetailData.price}}</span>
+                <span> {{getDetailData.oldPrice}}</span>
               </p>
               <div class="g-service">
                 <dl>
