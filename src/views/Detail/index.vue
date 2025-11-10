@@ -4,6 +4,7 @@ import { onMounted,ref } from 'vue';
 import { useRoute } from 'vue-router';
 import DetailHot from './compotents/DetailHot.vue';
 import ImageView from '@/components/ImageView/index.vue'
+import XtxSKU from '@/components/XtxSKU/Iindex.vue'
 
 const route = useRoute()
 
@@ -18,6 +19,11 @@ onMounted(()=>{
   getdetail()
 })
 
+//sku规格被操作时
+const skuChange = (sku)=>{
+  console.log(sku);
+  
+}
 </script>
 
 <template>
@@ -43,7 +49,7 @@ onMounted(()=>{
           <div class="goods-info">
             <div class="media">
               <!-- 图片预览区 -->
-              <image-view></image-view>
+              <image-view  :image-list="getDetailData.mainPictures"></image-view>
               <!-- 统计数量 -->
               <ul class="goods-sales">
                 <li>
@@ -92,7 +98,7 @@ onMounted(()=>{
                 </dl>
               </div>
               <!-- sku组件 -->
-
+              <XtxSKU :goods="getDetailData" @change="skuChange"/>
               <!-- 数据组件 -->
 
               <!-- 按钮组件 -->

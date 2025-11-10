@@ -2,14 +2,21 @@
 import { ref ,watch} from 'vue';
 import {useMouseInElement} from '@vueuse/core'
 
+// props适配列表图片imageList
+defineProps({
+  imageList:{
+    type:Array,
+    default:()=>[]
+  }
+})
 // 图片列表
-const imageList = [
-  "https://yanxuan-item.nosdn.127.net/d917c92e663c5ed0bb577c7ded73e4ec.png",
-  "https://yanxuan-item.nosdn.127.net/e801b9572f0b0c02a52952b01adab967.jpg",
-  "https://yanxuan-item.nosdn.127.net/b52c447ad472d51adbdde1a83f550ac2.jpg",
-  "https://yanxuan-item.nosdn.127.net/f93243224dc37674dfca5874fe089c60.jpg",
-  "https://yanxuan-item.nosdn.127.net/f881cfe7de9a576aaeea6ee0d1d24823.jpg"
-]
+// const imageList = [
+//   "https://yanxuan-item.nosdn.127.net/d917c92e663c5ed0bb577c7ded73e4ec.png",
+//   "https://yanxuan-item.nosdn.127.net/e801b9572f0b0c02a52952b01adab967.jpg",
+//   "https://yanxuan-item.nosdn.127.net/b52c447ad472d51adbdde1a83f550ac2.jpg",
+//   "https://yanxuan-item.nosdn.127.net/f93243224dc37674dfca5874fe089c60.jpg",
+//   "https://yanxuan-item.nosdn.127.net/f881cfe7de9a576aaeea6ee0d1d24823.jpg"
+// ]
 
 /**一.实现小图切换大图
  * 1.准备组件静态模板
@@ -72,7 +79,6 @@ watch([elementX,elementY,isOutside],()=>{
 </script>
 
 <template>
-  {{ elementX}}, {{elementY}}, {{isOutside }}
   <div class="goods-img">
     <!-- 左侧大图 -->
      <!-- ref 用于直接访问这个 DOM 元素 -->
@@ -85,14 +91,14 @@ watch([elementX,elementY,isOutside],()=>{
      <!-- 小图列表 -->
       <ul class="small">
         <!-- 给小图绑定事件，事件触发后获取当前图片的下标值  active动态激活-->
-        <li v-for="(img,i) in imageList" :key="i" @mouseenter="enterhander(i)" :class=" {active: i === curIndex }">
+        <li v-for="(img,i) in imageList" :key="i" @mouseenter="enterhander(i)" :class=" {active: i === activeIndex }">
           <img  :src="img" alt="">
         </li>
       </ul>
       <!-- 右侧放大图 -->
        <div class="large" :style="[
             {
-              backgroundImage: `url(${imageList[0]})`,
+              backgroundImage: `url(${imageList[activeIndex]})`,
               backgroundPositionX: `${positionX}px`,
               backgroundPositionY: `${positionY}px`,
             },
