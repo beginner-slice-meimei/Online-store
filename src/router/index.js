@@ -38,7 +38,7 @@ const router = createRouter({
     },
     {
       path: '/login',
-      compotent: Login
+      component: Login
     }
   ],
   //路由滚动行为定制

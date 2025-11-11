@@ -2,7 +2,8 @@
 <div class="balck-nav">
   <div class="container">
     <ul>
-      <template v-if="true">
+      <!-- 多态模板渲染 -->
+      <template v-if="false">
       <li><a href=""><i class="iconfont icon-user"></i>周杰伦</a></li>
       <li>
         <!-- 弹出确认框 -->
@@ -17,9 +18,12 @@
       <li><a href="">会员中心</a></li>
       </template>
       <template v-else>
-        <li><a href="">请先登录</a></li>
-        <li><a href="">帮助中心</a></li>
-        <li><a href="">关于我们</a></li>
+        <!-- 绑定点击事件，跳转到登录页 -->
+        <li>
+          <RouterLink to = "/login">请先登录</RouterLink>
+        </li>
+        <li><a href="javascript:;">帮助中心</a></li>
+        <li><a href="javascript:;">关于我们</a></li>
       </template>
     </ul>
   </div>
