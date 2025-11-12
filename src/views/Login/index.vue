@@ -4,7 +4,8 @@ import {ref} from 'vue'
 // 1.按照接口字段准备表单对象并绑定
 const form = ref({
   account:'',
-  password:''
+  password:'',
+  agree:true
 })
 
 // 2.按照产品要求准备规则对象并绑定(blur:失去焦点)
@@ -15,11 +16,40 @@ const rules = {
   password:[
     {required:true ,message:'密码不能为空', trigger:'blur'},
     { min: 6, max: 14, message: '密码长度为6~14个字符', trigger: 'blur' }
+  ],
+  // 协议框（value:当前输入的数据，callback:校验处理函数）
+  agree:[
+    {
+        validator:(rule,value,callback)=>{
+        console.log(value)
+        // 自定义校验逻辑
+        // 勾选就通过，不勾选就不通过
+        if(value){
+          callback()
+        }else{
+          callback(new Error('请勾选协议'))
+        }
+       }
+    }
   ]
 }
 
 // 3.指定表单域的校验字段名(item prop)
 //4.把表单对象进行双向绑定(input v-model)
+
+// 统一校验
+// 1.获取表单实例
+const formRef = ref(null)
+
+// 2.调用实例方法
+const doLogin = ()=>{
+  formRef.value.validate((valid)=>{
+  // valid:所有表单都通过校验，才为true
+  console.log(valid);
+  
+})
+}
+
 </script>
 
 
@@ -46,7 +76,7 @@ const rules = {
         </nav>
         <div class="account-box">
           <div class="form">
-            <el-form :model="form" :rules="rules" label-position="right" label-width="60px"
+            <el-form ref="formRef" :model="form" :rules="rules" label-position="right" label-width="60px"
               status-icon>
               <el-form-item prop = "account" label="账户">
                 <el-input v-model = "form.account"/>
@@ -54,12 +84,12 @@ const rules = {
               <el-form-item prop = "password" label="密码">
                 <el-input v-model = "form.password"/>
               </el-form-item>
-              <el-form-item label-width="22px">
-                <el-checkbox  size="large">
+              <el-form-item prop="agree" label-width="22px">
+                <el-checkbox  size="large" v-model= "form.agree">
                   我已同意隐私条款和服务条款
                 </el-checkbox>
               </el-form-item>
-              <el-button size="large" class="subBtn">点击登录</el-button>
+              <el-button size="large" class="subBtn" @click="doLogin">点击登录</el-button>
             </el-form>
           </div>
         </div>
