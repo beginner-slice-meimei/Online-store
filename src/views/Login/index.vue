@@ -1,5 +1,11 @@
 <script setup>
 import {ref} from 'vue'
+import {getLoginAPI} from '@/apis/user'
+import { ElMessage } from 'element-plus'
+import 'element-plus/theme-chalk/el-message.css'
+import { useRouter } from 'vue-router'
+
+ const router = useRouter()
 // 表单校验
 // 1.按照接口字段准备表单对象并绑定
 const form = ref({
@@ -43,12 +49,26 @@ const formRef = ref(null)
 
 // 2.调用实例方法
 const doLogin = ()=>{
-  formRef.value.validate((valid)=>{
-  // valid:所有表单都通过校验，才为true
-  console.log(valid);
-  
-})
+  formRef.value.validate(async (valid)=>{
+    // valid:所有表单都通过校验，才为true
+    console.log(valid);
+    const{account,password} = form.value
+    // 以valid作为判断条件，如果通过校验才执行校验逻辑
+    if(valid){
+      const res = await getLoginAPI({account,password})
+      console.log(res);
+      // 1. 提示用户
+      ElMessage({ type: 'success', message: '登录成功' })
+      // 2. 跳转首页
+      router.replace({ path: '/' })
+    }
+  })
 }
+//表单校验通过后：
+// 1.封装登录接口
+// 2.调用登录接口
+// 3.成功校验后的逻辑处理/登录失败的业务逻辑(拦截器统一配置)
+
 
 </script>
 
