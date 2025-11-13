@@ -1,9 +1,12 @@
 <script setup>
 import {ref} from 'vue'
-import {getLoginAPI} from '@/apis/user'
+// import {getLoginAPI} from '@/apis/user'
 import { ElMessage } from 'element-plus'
 import 'element-plus/theme-chalk/el-message.css'
 import { useRouter } from 'vue-router'
+import { useUserStore } from '@/stores/user'
+
+const userStore = useUserStore()
 
  const router = useRouter()
 // 表单校验
@@ -55,8 +58,9 @@ const doLogin = ()=>{
     const{account,password} = form.value
     // 以valid作为判断条件，如果通过校验才执行校验逻辑
     if(valid){
-      const res = await getLoginAPI({account,password})
-      console.log(res);
+      // const res = await getLoginAPI({account,password})
+      // console.log(res);
+      await userStore.getuserInfo({account,password})
       // 1. 提示用户
       ElMessage({ type: 'success', message: '登录成功' })
       // 2. 跳转首页
