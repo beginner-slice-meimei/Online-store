@@ -1,6 +1,19 @@
 <script setup>
 import { useUserStore } from '@/stores/user';
+import { ElPopconfirm } from 'element-plus';
+import { useRouter } from 'vue-router';
+
 const userStore = useUserStore()
+const router = useRouter()
+const confirm = ()=>{
+  console.log("用户退出登录了");
+  // 退出登录逻辑
+  // 1.清除当前用户信息(PiniaStore)
+  const userStore = useUserStore()
+  userStore.clearuserInfo()
+  // 2.退回到登录页
+  router.replace('/login')
+}
 </script>
 
 <template>
@@ -15,10 +28,10 @@ const userStore = useUserStore()
       <li><a href=""><i class="iconfont icon-user"></i>{{userStore.userInfo.account}}</a></li>
       <li>
         <!-- 弹出确认框 -->
-         <el-popconfirm title="确认退出吗？" confirm-button-text="确认" cancel-button-text="取消">
+         <el-popconfirm @confirm = "confirm" title="确认退出吗？" confirm-button-text="确认" cancel-button-text="取消">
           <!-- 插槽 -->
           <template #reference>
-            <a href="">退出登录</a>
+            <a href="javascript:;">退出登录</a>
           </template>
          </el-popconfirm> 
       </li>

@@ -12,10 +12,16 @@ export const useUserStore = defineStore('user', () => {
     const res = await getLoginAPI({ account, password })
     userInfo.value = res.data.result
   }
+
+  // 定义清除用户数据的方法
+  const clearuserInfo = () => {
+    userInfo.value = {}
+  }
   // 3.以对象的格式把state和acction return出去
   return {
     userInfo,
-    getuserInfo
+    getuserInfo,
+    clearuserInfo
   }
 
 }, {
