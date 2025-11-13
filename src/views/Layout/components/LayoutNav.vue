@@ -1,10 +1,18 @@
+<script setup>
+import { useUserStore } from '@/stores/user';
+const userStore = useUserStore()
+</script>
+
 <template>
 <div class="balck-nav">
   <div class="container">
     <ul>
       <!-- 多态模板渲染 -->
-      <template v-if="false">
-      <li><a href=""><i class="iconfont icon-user"></i>周杰伦</a></li>
+
+      <!-- 多模板适配：未登录时显示请先登录模板，登录时显示具体用户信息模板：是否有token -->
+      useUserStore.
+      <template v-if="userStore.userInfo.token">
+      <li><a href=""><i class="iconfont icon-user"></i>{{userStore.userInfo.account}}</a></li>
       <li>
         <!-- 弹出确认框 -->
          <el-popconfirm title="确认退出吗？" confirm-button-text="确认" cancel-button-text="取消">
@@ -30,9 +38,7 @@
 </div>
 </template>
 
-<script setup>
 
-</script>
 
 <style scoped lang="scss">
   .balck-nav{
