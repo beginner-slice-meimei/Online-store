@@ -2,6 +2,8 @@
 import axios from 'axios'
 import { ElMessage } from 'element-plus'
 import 'element-plus/theme-chalk/el-message.css'
+import { useUserStore } from '@/stores/user'
+
 
 //创建axios实例
 //根url（接口基地址）
@@ -16,6 +18,15 @@ const httpInstance = axios.create({
 // 添加请求拦截器
 httpInstance.interceptors.request.use(function (config) {
   // 在发送请求之前做些什么
+
+  //**在请求拦截器携带Token(多个接口中需要token才能获取数据) */
+  // 1.从pinia中获取token
+  const userStore = useUserStore()
+  const token = userStore.userInfo.token
+  // 2.按照后端要求拼接
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
   return config;
 }, function (error) {
   // 对请求错误做些什么
