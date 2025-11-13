@@ -18,4 +18,6 @@ export const useUserStore = defineStore('user', () => {
     getuserInfo
   }
 
+}, {
+  persist: true   //pinia持久化插件添加配置项
 })
