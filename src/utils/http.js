@@ -3,7 +3,7 @@ import axios from 'axios'
 import { ElMessage } from 'element-plus'
 import 'element-plus/theme-chalk/el-message.css'
 import { useUserStore } from '@/stores/user'
-
+import router from '@/router'
 
 //创建axios实例
 //根url（接口基地址）
@@ -35,17 +35,26 @@ httpInstance.interceptors.request.use(function (config) {
 
 // 添加响应拦截器
 httpInstance.interceptors.response.use(function (response) {
+
   // 2xx 范围内的状态码都会触发该函数。
   // 对响应数据做点什么
   return response;
 }, function (error) {
+  const userStore = useUserStore()
   // 超出 2xx 范围的状态码都会触发该函数。
   // 对响应错误做点什么
-
+  // 统一错误提示
   ElMessage({
     type: 'warning',
     message: error.response.data.message
   })
+
+  //401 token失效错误处理
+
+  if (error.response.status === 401) {
+    userStore.clearuserInfo()
+    router.push('/login')
+  }
   return Promise.reject(error);
 });
 
